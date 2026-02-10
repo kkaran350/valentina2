@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question ❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffeef2;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            z-index: 10;
+            max-width: 400px;
+            width: 90%;
+        }
+        .main-video, .success-video {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 10px;
+        }
+        h1 { color: #ff4d6d; font-size: 1.5rem; margin: 15px 0; }
+        .buttons { 
+            margin-top: 20px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        #yesBtn { background-color: #ff4d6d; color: white; z-index: 100; }
+        #noBtn { background-color: #ddd; color: #555; }
+        .hidden { display: none; }
+
+        /* Heart Shower Animation */
+        .heart {
+            position: absolute;
+            top: -10%;
+            color: #ff4d6d;
+            font-size: 24px;
+            user-select: none;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="questionScreen" class="container">
+        <video class="main-video" autoplay loop muted playsinline>
+            <source src="cuteheart.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <h1 id="mainText">Will you be my Valentine? ❤️</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="showLove()">Yes!</button>
+            <button id="noBtn" onclick="handleNo()">No</button>
+        </div>
+    </div>
+
+    <div id="successScreen" class="container hidden">
+        <h1>You made the best choice baby! ✨</h1>
+        <video class="success-video" autoplay loop muted playsinline>
+            <source src="us.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <p style="font-size: 20px; color: #ff4d6d; font-weight: bold; margin-top: 15px;">You go girl! ❤️</p>
+    </div>
+
+    <script>
+        const noMessages = [
+            "Are you sure?",
+            "Really? You really want to? 🥺",
+            "Think about it again...",
+            "Please? With a puppy face? 🐶",
+            "I'm gonna cry... 😭",
+            "You're breaking my heart! 💔",
+            "Just click Yes already! ❤️"
+        ];
+        
+        let messageIndex = 0;
+
+        function handleNo() {
+            const noBtn = document.getElementById('noBtn');
+            const mainText = document.getElementById('mainText');
+            const yesBtn = document.getElementById('yesBtn');
+
+            // Change text
+            mainText.innerHTML = noMessages[messageIndex];
+            messageIndex = (messageIndex + 1) % noMessages.length;
+
+            // Make Yes button grow and push No button away
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 10) + 'px';
+            yesBtn.style.padding = (currentSize + 5) + 'px';
+            
+            // Randomly move the No button slightly to make it harder to click
+            const x = Math.random() * 20 - 10;
+            const y = Math.random() * 20 - 10;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function showLove() {
+            document.getElementById('questionScreen').classList.add('hidden');
+            document.getElementById('successScreen').classList.remove('hidden');
+            setInterval(createHeart, 200);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 2 + 's';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+    </script>
+</body>
+</html>
